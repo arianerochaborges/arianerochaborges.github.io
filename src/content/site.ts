@@ -1,6 +1,7 @@
 export const site = {
-  url: "https://arirbs.github.io",
-  repository: "https://github.com/Arirbs/arirbs.github.io",
+  url: "https://arianerochaborges.github.io",
+  repository:
+    "https://github.com/arianerochaborges/arianerochaborges.github.io",
   language: "pt-BR",
   ogLocale: "pt_BR",
   fallbackImage: "/assets/compartilhar.png",
