@@ -32,7 +32,7 @@ Use `CHROMIUM_BIN` para um Chromium local. `npm run check:links -- --external` t
 
 ## Publicar e reverter
 
-O endereço de produção é [arirbs.github.io](https://arirbs.github.io/). A configuração anterior usa **Deploy from a branch**, na raiz da `main`. Após aprovação da proprietária, coordene a mudança de **Settings → Pages → Source** para **GitHub Actions** antes de integrar a branch. Depois de integrar, execute manualmente **Publicar no GitHub Pages** na `main` e valide a home, uma rota direta, assets e a 404. Os workflows de push e PR executam verificações e entregam o artefato `portfolio-build`.
+O endereço de produção é [arianerochaborges.github.io](https://arianerochaborges.github.io/). O repositório de usuário tem o mesmo nome do domínio e usa **GitHub Actions** em **Settings → Pages → Source**. Com aprovação da proprietária, integre a branch e execute manualmente **Publicar no GitHub Pages** na `main`. O workflow verifica a home, o catálogo, uma rota de projeto, o sitemap e o robots.txt no domínio publicado. Os workflows de push e PR executam verificações e entregam o artefato `portfolio-build`.
 
 Para reverter a uma versão anterior desta arquitetura, reverta o commit por PR e execute a publicação manual após a integração. Para voltar à versão estática anterior à migração, restaure o commit-base por PR e recoloque **Deploy from a branch** na raiz da `main` depois que o HTML legado estiver novamente nela. Para adotar um domínio, atualize `src/content/site.ts`, configure o domínio e HTTPS no Pages e valide os metadados e redirecionamentos.
 

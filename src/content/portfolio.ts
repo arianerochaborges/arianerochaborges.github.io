@@ -19,7 +19,7 @@ export const portfolio = portfolioSchema.parse({
       width: 384,
       height: 512,
     },
-    github: "https://github.com/Arirbs",
+    github: "https://github.com/arianerochaborges",
     linkedin:
       "https://www.linkedin.com/in/ariane-rocha-borges-dos-santos-9247b6213/",
   },

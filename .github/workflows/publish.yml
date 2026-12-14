@@ -32,3 +32,25 @@ jobs:
       - name: Publicar artefato validado
         id: deployment
         uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+
+      - name: Verificar o site publicado
+        shell: bash
+        run: |
+          origin="https://${GITHUB_REPOSITORY_OWNER,,}.github.io"
+          check() {
+            curl --fail --silent --show-error --max-time 10 "$origin$1" |
+              grep --fixed-strings -- "$2" >/dev/null
+          }
+          for attempt in {1..12}; do
+            if check / "<link rel=\"canonical\" href=\"$origin/\">" &&
+               check /projetos/ "<link rel=\"canonical\" href=\"$origin/projetos/\">" &&
+               check /projetos/este-portfolio/ "<link rel=\"canonical\" href=\"$origin/projetos/este-portfolio/\">" &&
+               check /sitemap.xml "<loc>$origin/</loc>" &&
+               check /robots.txt "Sitemap: $origin/sitemap.xml"; then
+              echo "Rotas públicas e metadados verificados em $origin"
+              exit 0
+            fi
+            if (( attempt < 12 )); then sleep 10; fi
+          done
+          echo "::error::As rotas ou os metadados publicados não correspondem a $origin"
+          exit 1
