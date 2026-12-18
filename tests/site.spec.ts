@@ -23,9 +23,25 @@ test("home, navegação desktop, experiência e contatos confirmados", async ({
   await expect(
     page.getByRole("img", { name: /retrato profissional/i }),
   ).toBeVisible();
-  await page.getByRole("link", { name: "Conhecer projetos" }).click();
+  await expect(page.locator(".hero-position")).toHaveText(
+    "Desenvolvo aplicações web e ferramentas para analisar dados.",
+  );
+  const projectsButton = page.getByRole("link", {
+    name: "Ver projetos",
+    exact: true,
+  });
+  await expect(projectsButton).toHaveClass(/button-primary/);
+  await projectsButton.click();
   await expect(page).toHaveURL(/#projetos$/);
-  await expect(page.locator("#projetos article")).toHaveCount(4);
+  await expect(page.locator("#projetos article")).toHaveCount(5);
+  const featured = page.locator("#projetos .featured-grid article");
+  await expect(featured.getByRole("heading")).toHaveText([
+    "Plataforma SaaS de Gestão Empresarial",
+    "DataLens",
+  ]);
+  await expect(
+    featured.getByRole("img", { name: /prévia da remoção de duplicatas/i }),
+  ).toHaveAttribute("src", "/assets/datalens-limpeza.webp");
   const footer = page.getByRole("navigation", { name: "Rodapé" });
   await expect(
     footer.getByRole("link", { name: "Código-fonte", exact: true }),
@@ -192,9 +208,17 @@ test("rotas diretas dos projetos, metadados, escopo planejado e 404", async ({
       page.getByRole("link", { name: "Todos os projetos" }),
     ).toHaveAttribute("href", "/projetos/");
     if (project.demo) {
-      await expect(
-        page.getByRole("link", { name: "Demonstração", exact: true }),
-      ).toHaveAttribute("href", project.demo);
+      const intro = page.locator(".detail-intro");
+      const demo = intro.getByRole("link", {
+        name: "Experimentar demonstração",
+      });
+      await expect(demo).toHaveAttribute("href", project.demo);
+      await expect(demo).toHaveClass(/button-primary/);
+      if (project.repository) {
+        const source = intro.getByRole("link", { name: "Ver código-fonte" });
+        await expect(source).toHaveAttribute("href", project.repository);
+        await expect(source).not.toHaveClass(/button-primary/);
+      }
     }
     if (project.breakdown) {
       const chart = page.getByRole("region", { name: project.breakdown.title });
@@ -477,7 +501,9 @@ test("o SaaS mostra o aviso sem expor um link de código-fonte", async ({
   const note = "Código-fonte privado — projeto comercial em desenvolvimento";
   for (const path of ["/", "/projetos/"]) {
     await page.goto(path);
-    const card = page.locator(".project-featured");
+    const card = page
+      .locator(".project-featured")
+      .filter({ hasText: "Plataforma SaaS de Gestão Empresarial" });
     await expect(card.getByText(note)).toBeVisible();
     await expect(
       card.getByRole("link", { name: "Ver código-fonte" }),

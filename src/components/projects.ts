@@ -37,18 +37,22 @@ function visual(project: Project) {
   return `<div class="project-visual visual-${project.visual}" aria-hidden="true">${graphic}</div>`;
 }
 
-function projectSource({ repository, sourceNote }: Project) {
+function projectSource({ repository, sourceNote }: Project, primary = true) {
   if (sourceNote) {
     return `<p class="project-source-note">${h(sourceNote)}</p>`;
   }
   return repository
-    ? `<a class="button button-primary project-source-link" href="${h(repository)}" rel="noreferrer">${icon("github")} Ver código-fonte ${icon("upRight")}</a>`
+    ? `<a class="button${primary ? " button-primary" : ""} project-source-link" href="${h(repository)}" rel="noreferrer">${icon("github")} Ver código-fonte ${icon("upRight")}</a>`
     : "";
 }
 
-export function projectCard(project: Project, heading: "h2" | "h3") {
+export function projectCard(
+  project: Project,
+  heading: "h2" | "h3",
+  wide = false,
+) {
   const { featured } = project;
-  return `<article class="project-card${featured ? " project-featured" : ""}" data-categories="${project.categories.join(" ")}">
+  return `<article class="project-card${featured ? " project-featured" : ""}${wide ? " project-featured-wide" : ""}" data-categories="${project.categories.join(" ")}">
     ${visual(project)}
     <div class="project-copy">
       <p class="project-label">${project.categories.map((category) => categories[category]).join(" / ")}</p>
@@ -104,7 +108,7 @@ export function projectsPage(items: Project[]) {
         .join("")}
     </div>
     <p class="sr-only" role="status" data-filter-status></p>
-    <div class="catalog-grid">${items.map((item) => projectCard(item, "h2")).join("")}</div>
+    <div class="catalog-grid">${items.map((item, index) => projectCard(item, "h2", index === 0 && item.featured)).join("")}</div>
     <div class="empty-state" data-empty hidden>
       <p>Nenhum projeto publicado nesta categoria.</p>
       <button class="button" type="button" data-reset>Ver todos os projetos ${icon("arrow")}</button>
@@ -154,23 +158,17 @@ function projectBreakdown(breakdown: Project["breakdown"]) {
 
 export function projectPage(project: Project) {
   const path = projectPath(project.slug);
-  const source = projectSource(project);
-  const links = [
-    ["Demonstração", project.demo],
-    ["Documentação", project.documentation],
-  ] as const;
-  const externalLinks = links.flatMap(([label, url]) =>
-    url
-      ? [`<a class="button" href="${h(url)}">${label} ${icon("upRight")}</a>`]
-      : [],
-  );
+  const demo = project.demo
+    ? `<a class="button button-primary" href="${h(project.demo)}">Experimentar demonstração ${icon("upRight")}</a>`
+    : "";
+  const source = projectSource(project, !demo);
   const body = `<article class="shell project-detail">
     <a class="text-link breadcrumb" href="/projetos/">${icon("back")} Todos os projetos</a>
     <header class="page-intro detail-intro">
       <p class="project-label">${project.categories.map((category) => categories[category]).join(" / ")}</p>
       <h1>${h(project.title)}</h1>
       <p>${h(project.introduction)}</p>
-      ${source ? `<div class="button-row">${source}</div>` : ""}
+      ${demo || source ? `<div class="button-row">${demo}${source}</div>` : ""}
     </header>
     <div class="detail-meta">
       <p class="status"><span></span>${h(project.status)}</p>
@@ -200,7 +198,7 @@ export function projectPage(project: Project) {
       ${sectionList("Aprendizados", project.learnings)}
       ${sectionText("Perspectivas futuras", project.next)}
       ${project.example === "portfolio" ? portfolioExamples() : ""}
-      ${externalLinks.length ? `<div class="button-row">${externalLinks.join("")}</div>` : ""}
+      ${project.documentation ? `<div class="button-row"><a class="button" href="${h(project.documentation)}">Documentação ${icon("upRight")}</a></div>` : ""}
     </div>
   </article>`;
   return layout(

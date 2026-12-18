@@ -40,9 +40,8 @@ function hero() {
       <p class="eyebrow"><span></span> Portfólio profissional</p>
       <h1 id="hero-title">${h(profile.name)}<span>.</span></h1>
       <p class="hero-position">${h(profile.position)}</p>
-      <p class="hero-description">${h(profile.tagline)}</p>
       <div class="button-row hero-buttons">
-        <a class="button button-primary" href="#projetos">Conhecer projetos ${icon("arrow")}</a>
+        <a class="button button-primary" href="#projetos">Ver projetos ${icon("arrow")}</a>
         ${profile.resume ? `<a class="button" href="#curriculo">Ver currículo ${icon("file")}</a>` : `<a class="button" href="#sobre">Sobre mim ${icon("down")}</a>`}
       </div>
       <div class="hero-links">${contactLinks("hero")}</div>
@@ -55,7 +54,7 @@ function hero() {
 }
 
 function selectedProjects(projects: Project[]) {
-  const featured = projects.find((project) => project.featured);
+  const featured = projects.filter((project) => project.featured);
   const secondary = projects.filter((project) => !project.featured).slice(0, 3);
   return `<section class="shell section section-projects" id="projetos" aria-labelledby="selected-title">
     <span id="projects" class="anchor" aria-hidden="true"></span>
@@ -63,7 +62,7 @@ function selectedProjects(projects: Project[]) {
       <h2 id="selected-title">Projetos selecionados<span>.</span></h2>
       <a class="text-link section-link" href="/projetos/">Ver todos os projetos ${icon("upRight")}</a>
     </div>
-    ${featured ? projectCard(featured, "h3") : ""}
+    ${featured.length ? `<div class="featured-grid">${featured.map((project) => projectCard(project, "h3", featured.length === 1)).join("")}</div>` : ""}
     ${secondary.length ? `<div class="selected-grid">${secondary.map((project) => projectCard(project, "h3")).join("")}</div>` : ""}
   </section>`;
 }

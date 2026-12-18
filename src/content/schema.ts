@@ -120,7 +120,6 @@ export const portfolioSchema = z
     profile: z.strictObject({
       name: text,
       position: text,
-      tagline: text,
       biography: list,
       portrait: image.extend({ small: localAsset.optional() }).optional(),
       github: publicUrl,
@@ -185,13 +184,6 @@ export const portfolioSchema = z
       }
       used.add(slug);
     });
-    if (content.projects.filter((item) => item.featured).length > 1) {
-      context.addIssue({
-        code: "custom",
-        path: ["projects"],
-        message: "Selecione um projeto principal.",
-      });
-    }
   });
 
 export type Portfolio = z.output<typeof portfolioSchema>;
