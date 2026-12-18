@@ -16,6 +16,8 @@ const pages = new Map(
 );
 const attribute = /\s(?:href|src|srcset)="([^"]+)"/g;
 const external = new Set<string>();
+// The demo is deployed by the DataLens repository under the same host.
+const independentPages = new Set([new URL("/datalens/demo/", site.url).href]);
 const problems: string[] = [];
 let localLinks = 0;
 
@@ -32,7 +34,7 @@ for (const [page, html] of pages) {
     for (const target of targets) {
       const url = new URL(target.replaceAll("&amp;", "&"), base);
       if (url.protocol === "mailto:") continue;
-      if (url.origin !== site.url) {
+      if (url.origin !== site.url || independentPages.has(url.href)) {
         if (url.protocol === "https:") external.add(url.href);
         else problems.push(`${page} → protocolo inválido em ${target}`);
         continue;

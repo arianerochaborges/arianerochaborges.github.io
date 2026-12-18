@@ -142,14 +142,14 @@ test("filtros, URL compartilhável, categorias múltiplas, histórico e resultad
     "Análise e visualização de dados",
   );
   await page.getByRole("button", { name: "Dados", exact: true }).click();
-  await expect(visible).toHaveCount(3);
+  await expect(visible).toHaveCount(4);
   await expect(page).toHaveURL(/categoria=dados/);
   await page.goBack();
   await expect(
     page.getByRole("button", { name: "BI", exact: true }),
   ).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "Desenvolvimento" }).click();
-  await expect(visible).toHaveCount(2);
+  await expect(visible).toHaveCount(3);
   await expect(
     visible.getByRole("link", { name: "Este portfólio" }),
   ).toBeVisible();
@@ -165,7 +165,7 @@ test("filtros, URL compartilhável, categorias múltiplas, histórico e resultad
     await expect(visible).toHaveCount(0);
   }
   await page.getByRole("button", { name: "Ver todos os projetos" }).click();
-  await expect(visible).toHaveCount(5);
+  await expect(visible).toHaveCount(6);
   await expect(
     page.getByRole("button", { name: "Todos", exact: true }),
   ).toBeFocused();
@@ -191,6 +191,11 @@ test("rotas diretas dos projetos, metadados, escopo planejado e 404", async ({
     await expect(
       page.getByRole("link", { name: "Todos os projetos" }),
     ).toHaveAttribute("href", "/projetos/");
+    if (project.demo) {
+      await expect(
+        page.getByRole("link", { name: "Demonstração", exact: true }),
+      ).toHaveAttribute("href", project.demo);
+    }
     if (project.breakdown) {
       const chart = page.getByRole("region", { name: project.breakdown.title });
       await expect(chart).toContainText("200 registros no total");
@@ -294,7 +299,8 @@ test("fallback sem JavaScript mantém navegação e projetos acessíveis", async
       .getByRole("navigation", { name: "Navegação principal" })
       .getByRole("link", { name: "Projetos" })
       .click();
-    await expect(page.locator(".catalog-grid article:visible")).toHaveCount(5);
+    await expect(page.locator(".catalog-grid article:visible")).toHaveCount(6);
+    await expect(page.getByRole("link", { name: "DataLens" })).toBeVisible();
   } finally {
     await context.close();
   }
