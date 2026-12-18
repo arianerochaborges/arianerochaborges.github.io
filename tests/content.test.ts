@@ -5,21 +5,32 @@ import { portfolio } from "../src/content/portfolio.ts";
 import { portfolioSchema, publicUrl } from "../src/content/schema.ts";
 import { projectPath } from "../src/content/site.ts";
 
-test("preserva os três projetos legados e destaca o SaaS em testes", () => {
+test("preserva os três projetos legados e destaca o SaaS e o DataLens", () => {
   assert.deepEqual(
     portfolio.projects
       .filter((item) => item.public)
-      .slice(0, 4)
+      .slice(0, 5)
       .map((item) => projectPath(item.slug)),
     [
       "/projetos/plataforma-saas-de-gestao-empresarial/",
+      "/projetos/datalens/",
       "/projetos/analise-e-visualizacao-de-dados/",
       "/projetos/analise-exploratoria-com-python/",
       "/projetos/consultas-e-analise-com-sql/",
     ],
   );
-  const featured = portfolio.projects.find((project) => project.featured);
+  const featuredProjects = portfolio.projects.filter(
+    (project) => project.featured,
+  );
+  assert.deepEqual(
+    featuredProjects.map(({ slug }) => slug),
+    ["plataforma-saas-de-gestao-empresarial", "datalens"],
+  );
+  const [featured] = featuredProjects;
   assert.ok(featured);
+  assert.ok(
+    portfolio.projects.every(({ contributions }) => contributions?.length),
+  );
   assert.equal(featured.status, "Em desenvolvimento — fase de testes");
   assert.equal(featured.planned?.length, 3);
   assert.equal(featured.implemented, undefined);
@@ -34,7 +45,6 @@ test("rejeita identificadores duplicados, categorias inválidas e destaques priv
     [{ ...featured, categories: ["dados", "dados"] }],
     [{ ...featured, categories: ["inexistente"] }],
     [{ ...featured, public: false }],
-    [featured, { ...second, featured: true }],
   ]) {
     assert.equal(
       portfolioSchema.safeParse({ ...portfolio, projects }).success,

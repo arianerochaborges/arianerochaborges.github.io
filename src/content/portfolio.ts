@@ -4,10 +4,7 @@ import { site } from "./site.ts";
 export const portfolio = portfolioSchema.parse({
   profile: {
     name: "Ariane Rocha",
-    position:
-      "Tecnologia, desenvolvimento de software, dados e inteligência artificial.",
-    tagline:
-      "Transformo desafios de negócio em soluções tecnológicas, conectando desenvolvimento, análise e experiência do usuário.",
+    position: "Desenvolvo aplicações web e ferramentas para analisar dados.",
     biography: [
       "Minha trajetória passa por vendas B2B e atendimento ao cliente. Foi nesse contato com pessoas e operações que aprendi a escutar, entender o contexto de um problema e enxergar o que uma solução precisa resolver na prática.",
       "Hoje levo essa visão para projetos de tecnologia. Trabalho com análise de requisitos, testes e melhorias de usabilidade em iniciativas colaborativas, enquanto aprofundo meus conhecimentos em dados, desenvolvimento de aplicações e inteligência artificial.",
@@ -93,6 +90,9 @@ export const portfolio = portfolioSchema.parse({
       visual: "saas",
       featured: true,
       showInCareer: true,
+      contributions: [
+        "Contribuí para a definição das funcionalidades e dos requisitos da plataforma.",
+      ],
       context:
         "Negócios gastronômicos acompanham rotinas de operação, compras, atendimento e finanças. O projeto propõe reuni-las em um único ambiente de gestão.",
       model:
@@ -132,6 +132,44 @@ export const portfolio = portfolioSchema.parse({
       next: "O escopo pode se expandir para mercados e outros segmentos comerciais.",
     },
     {
+      slug: "datalens",
+      title: "DataLens",
+      summary:
+        "Auditoria interativa de tabelas com prévia de limpeza e comparação entre versões.",
+      introduction:
+        "O DataLens ajuda a investigar valores ausentes, dados incompatíveis e linhas duplicadas antes de aplicar uma correção. A demonstração pública usa pedidos sintéticos e roda direto no navegador.",
+      categories: ["dados", "desenvolvimento"],
+      status: "Aplicação prática",
+      visual: "python",
+      featured: true,
+      image: {
+        src: "/assets/datalens-limpeza.webp",
+        alt: "Prévia da remoção de duplicatas no DataLens. A amostra passa de 1.250 para 1.200 registros, e a nota de qualidade sobe de 97,9 para 98,9.",
+        width: 1012,
+        height: 692,
+      },
+      contributions: [
+        "Optei por mostrar uma prévia das correções antes de aplicá-las e permitir que a pessoa desfaça a limpeza, preservando o controle sobre os dados.",
+      ],
+      context:
+        "Uma nota geral de qualidade pode esconder problemas específicos em uma tabela. O DataLens mostra quais registros levaram a cada indicador.",
+      implemented: [
+        "Auditoria de ausências, inconsistências e duplicatas.",
+        "Simulação de limpeza com comparação e opção de desfazer.",
+        "Demonstração navegável com busca, filtros e dados sintéticos.",
+      ],
+      technologies: [
+        "Angular",
+        "FastAPI",
+        "Python",
+        "Pandas",
+        "PostgreSQL",
+        "Docker",
+      ],
+      demo: "https://arianerochaborges.github.io/datalens/demo/",
+      repository: "https://github.com/arianerochaborges/datalens",
+    },
+    {
       slug: "analise-e-visualizacao-de-dados",
       title: "Análise e visualização de dados",
       summary:
@@ -144,6 +182,9 @@ export const portfolio = portfolioSchema.parse({
       example: "sales-dashboard",
       solution:
         "Organização de indicadores em visualizações interativas para facilitar o acompanhamento e a exploração de informações.",
+      contributions: [
+        "Usei SOMASES para consolidar vendas por vendedor e período na planilha de exemplo.",
+      ],
       context:
         "Um exemplo em Excel reúne vendas, comissões por vendedor e metas mensais. Ele ajuda a definir o que um painel comercial pode mostrar sobre volume de vendas e desempenho em relação às metas.",
       implemented: [
@@ -168,6 +209,9 @@ export const portfolio = portfolioSchema.parse({
       visual: "python",
       solution:
         "Preparação dos dados com Pandas e exploração visual com Matplotlib.",
+      contributions: [
+        "Optei por comparar os meios de pagamento pela contagem de registros, apresentando apenas totais agregados.",
+      ],
       context:
         "O arquivo de exemplo reúne registros de vendas com data, produto, valor e forma de pagamento.",
       problem:
@@ -198,6 +242,9 @@ export const portfolio = portfolioSchema.parse({
       status: "Aplicação prática",
       visual: "sql",
       example: "sales-sql",
+      contributions: [
+        "Usei EXISTS para verificar se o pagamento foi confirmado e contar cada venda uma única vez, mesmo quando há mais de um evento de confirmação.",
+      ],
       context:
         "Formas de pagamento e produtos são dimensões de uma venda. Consultas relacionais permitem preparar esses recortes para um relatório.",
       solution:
@@ -207,34 +254,6 @@ export const portfolio = portfolioSchema.parse({
         "Modelagem de bancos de dados",
         "Otimização de consultas",
       ],
-    },
-    {
-      slug: "datalens",
-      title: "DataLens",
-      summary:
-        "Auditoria interativa de tabelas com prévia de limpeza e comparação entre versões.",
-      introduction:
-        "O DataLens ajuda a investigar valores ausentes, dados incompatíveis e linhas duplicadas antes de aplicar uma correção. A demonstração pública usa pedidos sintéticos e roda direto no navegador.",
-      categories: ["dados", "desenvolvimento"],
-      status: "Aplicação prática",
-      visual: "python",
-      context:
-        "Uma nota geral de qualidade pode esconder problemas específicos em uma tabela. O DataLens mostra quais registros levaram a cada indicador.",
-      implemented: [
-        "Auditoria de ausências, inconsistências e duplicatas.",
-        "Simulação de limpeza com comparação e opção de desfazer.",
-        "Demonstração navegável com busca, filtros e dados sintéticos.",
-      ],
-      technologies: [
-        "Angular",
-        "FastAPI",
-        "Python",
-        "Pandas",
-        "PostgreSQL",
-        "Docker",
-      ],
-      demo: "https://arianerochaborges.github.io/datalens/demo/",
-      repository: "https://github.com/arianerochaborges/datalens",
     },
     {
       slug: "este-portfolio",
@@ -253,6 +272,9 @@ export const portfolio = portfolioSchema.parse({
         width: 1120,
         height: 632,
       },
+      contributions: [
+        "Optei por gerar páginas estáticas a partir de conteúdo validado para manter a navegação básica disponível sem JavaScript.",
+      ],
       context:
         "A versão anterior era uma página com foco em análise de dados. A revisão preservou os projetos existentes e abriu espaço para desenvolvimento, produtos digitais e QA.",
       solution:

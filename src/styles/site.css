@@ -375,12 +375,6 @@ ol {
   letter-spacing: -0.045em;
   text-wrap: pretty;
 }
-.hero-description {
-  max-inline-size: 34rem;
-  margin-block-start: 1rem;
-  color: var(--muted);
-  font-size: clamp(0.99rem, 1.45vw, 1.12rem);
-}
 .hero-buttons {
   margin-block-start: 1.65rem;
 }
@@ -550,6 +544,7 @@ ol {
 .section-link {
   white-space: nowrap;
 }
+.featured-grid,
 .selected-grid,
 .catalog-grid {
   display: grid;
@@ -648,20 +643,20 @@ ol {
   block-size: 100%;
   object-fit: cover;
 }
-.project-featured {
+.project-featured-wide {
   grid-column: 1/-1;
   overflow: clip;
 }
-.project-featured .project-copy {
+.project-featured-wide .project-copy {
   gap: 0.85rem;
   padding: clamp(1.3rem, 3.7vw, 3rem);
 }
-.project-featured .project-title {
+.project-featured-wide .project-title {
   max-inline-size: 29rem;
   font-size: clamp(1.8rem, 4vw, 3.5rem);
   letter-spacing: -0.065em;
 }
-.project-featured .project-summary {
+.project-featured-wide .project-summary {
   max-inline-size: 30rem;
   font-size: clamp(0.95rem, 1.55vw, 1.1rem);
 }
@@ -1221,9 +1216,16 @@ ol {
 }
 
 @media (min-width: 39rem) {
+  .featured-grid,
   .selected-grid,
   .catalog-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .featured-grid > .project-featured:not(.project-featured-wide) {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
   }
   .card-arrow {
     position: absolute;
@@ -1282,22 +1284,22 @@ ol {
   .areas li:nth-child(n + 3) {
     border-block-start: 0;
   }
-  .project-featured {
+  .project-featured-wide {
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     min-block-size: 19rem;
   }
-  .project-featured .project-copy {
+  .project-featured-wide .project-copy {
     grid-column: 1;
     grid-row: 1;
     justify-content: center;
   }
-  .project-featured .project-visual {
+  .project-featured-wide .project-visual {
     grid-column: 2;
     grid-row: 1;
     border-radius: 0;
   }
-  .project-featured .card-arrow {
+  .project-featured-wide .card-arrow {
     inset: auto calc(48.8% + 1.15rem) 1.15rem auto;
   }
   .about,
