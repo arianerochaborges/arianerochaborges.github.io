@@ -80,6 +80,28 @@ export const portfolio = portfolioSchema.parse({
   ],
   projects: [
     {
+      slug: "datalens",
+      title: "DataLens",
+      summary:
+        "Auditoria interativa de tabelas com prévia de limpeza e comparação entre versões.",
+      introduction:
+        "O DataLens ajuda a investigar valores ausentes, dados incompatíveis e linhas duplicadas antes de aplicar uma correção. A demonstração pública usa pedidos sintéticos e roda direto no navegador.",
+      categories: ["dados", "desenvolvimento"],
+      status: "Aplicação prática",
+      visual: "python",
+      featured: true,
+      context:
+        "Uma nota geral de qualidade pode esconder problemas específicos em uma tabela. O DataLens mostra quais registros levaram a cada indicador.",
+      implemented: [
+        "Auditoria de ausências, inconsistências e duplicatas.",
+        "Simulação de limpeza com comparação e opção de desfazer.",
+        "Demonstração navegável com busca, filtros e dados sintéticos.",
+      ],
+      technologies: ["Angular", "FastAPI", "Python", "Pandas", "PostgreSQL", "Docker"],
+      demo: "https://arianerochaborges.github.io/datalens/demo/",
+      repository: "https://github.com/arianerochaborges/datalens",
+    },
+    {
       slug: "plataforma-saas-de-gestao-empresarial",
       title: "Plataforma SaaS de Gestão Empresarial",
       summary:
